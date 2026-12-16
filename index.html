@@ -522,6 +522,7 @@ if (GAS_URL) {
 }
 
 function logEvent(payload){
+  try{ if(new URLSearchParams(location.search).has('notrack')) localStorage.setItem('jobhappy_notrack','1'); if(localStorage.getItem('jobhappy_notrack')) return; }catch(e){}
   if (!GAS_URL) return;
   try {
     fetch(GAS_URL, {method:'POST', mode:'no-cors',
