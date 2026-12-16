@@ -68,6 +68,7 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 .btn:active{transform:scale(.98)}
+#ctaBtn{white-space:nowrap;font-size:clamp(13px,4vw,16px);letter-spacing:.04em;padding-left:8px;padding-right:8px}
 .btn-gold{
   background:linear-gradient(135deg,#D4B05C,var(--gold));
   color:var(--night-deep);border:none;
@@ -638,7 +639,7 @@ function renderResult(key, mainT, subT, cardName){
     box.style.display = '';
     document.getElementById('ctaLead').textContent = CTA_LEAD;
     const btn = document.getElementById('ctaBtn');
-    btn.textContent = cta.label;
+    btn.textContent = cta.label.includes('ココナラ') ? cta.label : cta.label + '（ココナラ）'; // appendCoconala
     btn.href = cta.url;
     btn.onclick = () => logEvent({event:'cta_click',
       main: mainT ? TYPES[mainT].name : SPECIALS[key].name,
