@@ -221,6 +221,8 @@ body{
 .pfp img{width:100%;height:100%;object-fit:cover}
 .pmeta b{display:block;font-family:var(--serif);font-size:15.5px;letter-spacing:.08em;color:var(--paper)}
 .pmeta span{display:block;font-size:11px;color:var(--mist);letter-spacing:.06em;margin-top:2px}
+.sns{display:flex;gap:10px;margin-bottom:16px}
+.sns a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid rgba(228,205,139,.5);border-radius:8px;text-decoration:none;font-size:12.5px;letter-spacing:.1em;color:var(--paper)}
 .cta-box .lead{font-size:13.5px;color:#E6DACB;line-height:2.05;margin-bottom:16px}
 .cta-box img.thumb{
   width:100%;border-radius:6px;margin-bottom:14px;display:block;
@@ -307,10 +309,14 @@ body{
     </div>
 
     <div class="cta-box" id="ctaBox">
-      <a class="profile" id="profileLink" style="text-decoration:none" target="_blank" rel="noopener">
+      <div class="profile">
         <div class="pfp" id="pfp">滝</div>
         <div class="pmeta"><b>ジョブハピ滝川</b><span>国家資格キャリアコンサルタント × タロット</span></div>
-      </a>
+      </div>
+      <div class="sns">
+        <a href="https://www.threads.net/@jobhappy.takky" target="_blank" rel="noopener">Threads をみる</a>
+        <a href="https://lin.ee/7TtS9VG" target="_blank" rel="noopener">公式LINE</a>
+      </div>
       <p class="lead" id="ctaLead"></p>
       <img class="thumb" id="ctaThumb" alt="" style="display:none">
       <a class="btn btn-gold" id="ctaBtn" target="_blank" rel="noopener"></a>
@@ -490,9 +496,6 @@ let config = {cta: JSON.parse(JSON.stringify(CTA_DEFAULT)), cards:{}};
 document.addEventListener('DOMContentLoaded', () => {
   if (PROFILE_IMG) {
     document.getElementById('pfp').innerHTML = '<img src="' + PROFILE_IMG + '" alt="ジョブハピ滝川">';
-  }
-  if (PROFILE_URL) {
-    document.getElementById('profileLink').href = PROFILE_URL;
   }
   document.getElementById('crossLink').addEventListener('click', () => {
     logEvent({event:'cross_click', main:'', sub:'', card:''});
