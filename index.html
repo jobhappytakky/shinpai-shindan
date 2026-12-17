@@ -525,6 +525,15 @@ if (GAS_URL) {
     .catch(() => {});
 }
 
+function jobhappySid(){try{var d=new Date();var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();var v=localStorage.getItem('jobhappy_sid');if(v&&v.split('|')[0]===key)return v.split('|')[1];var s=Math.random().toString(36).slice(2,10);localStorage.setItem('jobhappy_sid',key+'|'+s);return s;}catch(e){return '';}}
+function jobhappyFirst(){try{if(localStorage.getItem('jobhappy_visited'))return '2回目以降';localStorage.setItem('jobhappy_visited','1');return '初めて';}catch(e){return '';}}
+const HALL_GAS_URL = 'https://script.google.com/macros/s/AKfycbztnlKXX0E0GKwkTQ6fSj8T3h8aIx9zI_WwSjcdtBxvOPwqWVxZpn4w2KyUfimpxfQlvQ/exec';
+let hallResultName = '';
+function hallLog(payload){
+  try{ if(new URLSearchParams(location.search).has('notrack')) localStorage.setItem('jobhappy_notrack','1'); if(localStorage.getItem('jobhappy_notrack')) return; }catch(e){}
+  try{payload.sub=(payload.sub?payload.sub+'|':'')+jobhappySid();}catch(e){}
+  try { fetch(HALL_GAS_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload)}).catch(() => {}); } catch(e){}
+}
 function logEvent(payload){
   try{ if(new URLSearchParams(location.search).has('notrack')) localStorage.setItem('jobhappy_notrack','1'); if(localStorage.getItem('jobhappy_notrack')) return; }catch(e){}
   if (!GAS_URL) return;
@@ -594,6 +603,7 @@ function finish(){
     main: mainT ? TYPES[mainT].name : SPECIALS[resultKey].name,
     sub:  subT ? TYPES[subT].name : '',
     card: cardName});
+  hallLog({event:'complete', main:'shinpai|'+(mainT ? TYPES[mainT].name : SPECIALS[resultKey].name), sub:(subT ? TYPES[subT].name : ''), card:cardName});
   show('result');
 }
 
@@ -644,9 +654,9 @@ function renderResult(key, mainT, subT, cardName){
     const btn = document.getElementById('ctaBtn');
     btn.textContent = cta.label.includes('ココナラ') ? cta.label : cta.label + '（ココナラ）'; // appendCoconala
     btn.href = cta.url;
-    btn.onclick = () => logEvent({event:'cta_click',
+    btn.onclick = () => { logEvent({event:'cta_click',
       main: mainT ? TYPES[mainT].name : SPECIALS[key].name,
-      sub: subT ? TYPES[subT].name : '', card: cardName});
+      sub: subT ? TYPES[subT].name : '', card: cardName}); hallLog({event:'out_click', main:'coconala|shinpai|'+hallResultName, sub:((cta.url||'').match(/services\/(\d+)/)||[])[1]||'', card:cardName}); };
     const th = document.getElementById('ctaThumb');
     if (cta.thumb) { th.src = cta.thumb; th.style.display = 'block'; }
     else { th.style.display = 'none'; }
@@ -664,6 +674,15 @@ function renderResult(key, mainT, subT, cardName){
     '&url=' + encodeURIComponent(shareUrl);
   document.getElementById('shareThreadsBtn').href =
     'https://www.threads.net/intent/post?text=' + encodeURIComponent(text + shareUrl);
+/* 館ログ集約：結果画面の外部クリック */
+hallResultName = (typeof resultName !== 'undefined') ? resultName : hallResultName;
+(function(){
+  var sb=document.getElementById('shareBtn'); if(sb) sb.addEventListener('click',function(){hallLog({event:'out_click',main:'share_x|shinpai|'+hallResultName,sub:'',card:''});});
+  var st=document.getElementById('shareThreadsBtn'); if(st) st.addEventListener('click',function(){hallLog({event:'out_click',main:'share_threads|shinpai|'+hallResultName,sub:'',card:''});});
+  document.querySelectorAll('a[href*="lin.ee"]').forEach(function(a){a.addEventListener('click',function(){hallLog({event:'out_click',main:'line|shinpai|'+hallResultName,sub:'',card:''});});});
+  document.querySelectorAll('a[href*="threads.net/@"]').forEach(function(a){a.addEventListener('click',function(){hallLog({event:'out_click',main:'threads|shinpai|'+hallResultName,sub:'',card:''});});});
+})();
+
 }
 
 /* 「この診断を教える」：結果を含まないリンクだけをコピー */
@@ -678,6 +697,7 @@ function tellFriend(){
   logEvent({event:'tell_click',
     main: r.mainT ? TYPES[r.mainT].name : (r.key ? SPECIALS[r.key].name : ''),
     sub: r.subT ? TYPES[r.subT].name : '', card: r.cardName || ''});
+  hallLog({event:'out_click', main:'tell|shinpai|'+hallResultName, sub:'', card:''});
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
   } else {
