@@ -230,6 +230,7 @@ body{
 .sns{display:flex;gap:10px;margin-bottom:16px}
 .sns a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid rgba(228,205,139,.5);border-radius:8px;text-decoration:none;font-size:12.5px;letter-spacing:.1em;color:var(--paper)}
 .cta-box .lead{font-size:13.5px;color:#E6DACB;line-height:2.05;margin-bottom:16px}
+.cta-box .cta-note{font-size:12px;color:var(--mist,#9d9bb8);text-align:center;margin-top:12px;line-height:1.7}
 .cta-box img.thumb{
   width:100%;border-radius:6px;margin-bottom:14px;display:block;
   border:1px solid rgba(228,205,139,.25);
@@ -326,6 +327,7 @@ body{
       <p class="lead" id="ctaLead"></p>
       <img class="thumb" id="ctaThumb" alt="" style="display:none">
       <a class="btn btn-gold" id="ctaBtn" target="_blank" rel="noopener"></a>
+      <p class="cta-note">タロットと合わせて、鑑定書にまとめてお届けします。</p>
     </div>
 
     <div class="share-row" style="display:flex;gap:10px">
@@ -469,7 +471,7 @@ const CTA_DEFAULT = {
   moya:      {label:'心配をまるごと整理', url:'https://coconala.com/services/3465808', thumb:'', show:true},
   mimamori:  {label:'', url:'', thumb:'', show:false}
 };
-const CTA_LEAD = 'この心配を、もっとちゃんと言葉にしたい方へ。国家資格キャリアコンサルタントが、お子さんの可能性と関わり方を、鑑定書というかたちでお作りしています。';
+const CTA_LEAD = '親としての不安と、お子さん自身の力を分けて見ると、関わり方は少し楽になります。お子さんの可能性と関わり方を、個別に言葉にしてお渡ししています。';
 const CARD_IMAGES = { /* リポジトリ同梱のライダー版。スプシ「カード画像」シートのURLがあれば上書き可能 */
   '愚者':'0fool.jpg', '魔術師':'1magician.jpg', '女教皇':'2highpreistess.jpg',
   '女帝':'3empress.jpg', '皇帝':'4emperor.jpg', '教皇':'5hierophant.jpg',
